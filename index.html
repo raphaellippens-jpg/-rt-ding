@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ārt Word Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="eyebrow">ĀRT LANGUAGE TOOLS</div>
+    <h1>Word Generator</h1>
+    <p class="intro">Bedenk eerst een Nederlands begrip. Daarna maakt Ārt er een geldig nieuw woord voor.</p>
+  </header>
+
+  <section class="panel">
+    <label for="existing">Bestaande woorden <span>Plak één woord per regel in de vorm <code>Ārt = Nederlands</code>.</span></label>
+    <textarea id="existing" rows="7" placeholder="kīn = eten&#10;nà = de/het&#10;drùf = sterk"></textarea>
+    <div class="row small-row">
+      <span id="existingCount">0 bestaande Ārt-woorden herkend</span>
+      <button class="text-button" id="clearExisting" type="button">Wissen</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Wat wil je maken?</h2>
+    <div class="field-grid">
+      <label>Woordsoort
+        <select id="category">
+          <option value="all">Alle woordsoorten</option>
+          <option value="noun">Zelfstandige naamwoorden</option>
+          <option value="verb">Werkwoorden</option>
+          <option value="adjective">Bijvoeglijke naamwoorden</option>
+          <option value="adverb">Bijwoorden</option>
+          <option value="other">Overige woorden</option>
+        </select>
+      </label>
+      <label>Aantal woorden
+        <input id="amount" type="number" min="1" max="100" value="10">
+      </label>
+      <label>Minimumlengte
+        <input id="minLength" type="number" min="2" max="20" value="3">
+      </label>
+      <label>Maximumlengte
+        <input id="maxLength" type="number" min="2" max="20" value="8">
+      </label>
+    </div>
+    <p class="hint">Lengte = aantal letters. Accenten tellen als onderdeel van één letter.</p>
+    <button class="primary" id="generate" type="button">Genereer woorden</button>
+    <p class="status" id="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel result-panel">
+    <div class="result-head">
+      <div><h2>Nieuwe woorden</h2><p class="hint">Geen dubbels met je invoer of binnen deze lijst.</p></div>
+      <button id="copy" class="secondary" type="button" disabled>Kopieer tekst</button>
+    </div>
+    <pre id="output" aria-label="Gegenereerde woorden">Je resultaten verschijnen hier.</pre>
+    <div class="row small-row">
+      <span id="resultCount">0 woorden</span>
+      <button id="generateMore" class="text-button" type="button" disabled>Genereer nog een batch</button>
+    </div>
+  </section>
+
+  <details class="panel rules">
+    <summary>Gebruikte Ārt-regels</summary>
+    <p><strong>Klinkers:</strong> à, è, ì, ò, ù, ā, ē, ī, ō, ū, c, x, y</p>
+    <p><strong>Medeklinkers:</strong> b, d, f, g, h, j, k, l, m, n, p, q, r, s, t, v, w, z</p>
+    <p><strong>Begin:</strong> klinkers mogen niet beginnen; r en z mogen niet beginnen.</p>
+    <p><strong>Na een klinker:</strong> een medeklinker.</p>
+    <p><strong>Na b, d, f, g, k, p, q, s, t, v:</strong> l, r, w of een klinker.</p>
+    <p><strong>Na h, j, l, m:</strong> een klinker.</p>
+    <p><strong>Na n, r:</strong> een medeklinker of klinker.</p>
+    <p><strong>Na w, z:</strong> een klinker.</p>
+    <p><strong>Einde:</strong> alle klinkers zijn toegestaan. Als medeklinker mogen f, g, j, k, l, m, n, p, r, s, w en z eindigen.</p>
+    <p class="hint">De woordbetekenissen komen uit een ingebouwde Nederlandse begrippenlijst. De Ārt-vormen worden volgens de bovenstaande regels samengesteld.</p>
+  </details>
+  <footer>Ārt · eigen woordenbouwsysteem</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
